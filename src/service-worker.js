@@ -1,18 +1,20 @@
+import { clientsClaim, setCacheNameDetails, skipWaiting } from 'workbox-core';
+import { precacheAndRoute } from 'workbox-precaching';
+import { registerRoute } from 'workbox-routing';
+import { CacheFirst, StaleWhileRevalidate } from 'workbox-strategies';
+import { ExpirationPlugin } from 'workbox-expiration';
 
-workbox.core.setCacheNameDetails({ prefix: 'conference-app' });
+setCacheNameDetails({ prefix: 'conference-app' });
 /**
- * The workboxSW.precacheAndRoute() method efficiently caches and responds to
+ * The precacheAndRoute() method efficiently caches and responds to
  * requests for URLs in the manifest.
  * See https://goo.gl/S9QRab
  */
 
+precacheAndRoute(self.__WB_MANIFEST || [], {});
 
-self.__precacheManifest = [].concat(self.__precacheManifest || []);
-workbox.precaching.suppressWarnings();
-workbox.precaching.precacheAndRoute(self.__precacheManifest, {});
-
-workbox.skipWaiting();
-workbox.clientsClaim();
+skipWaiting();
+clientsClaim();
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -65,27 +67,26 @@ function dataUrlMatcher(uris, context) {
   return null;
 }
 
-workbox.routing.registerRoute(
+registerRoute(
   function (context) { return imageUrlMatcher(imagesToCache, context)},
-  workbox.strategies.cacheFirst({
+  new CacheFirst({
     cacheName: 'speaker-images',
     plugins: [
-      new workbox.expiration.Plugin({
+      new ExpirationPlugin({
         maxAgeSeconds: 60 * 60 * 24, // 24 Hours
       }),
     ],
   }),
 );
 
-workbox.routing.registerRoute(
+registerRoute(
   function (context) { return dataUrlMatcher(dataToCache, context)},
-  workbox.strategies.staleWhileRevalidate({
+  new StaleWhileRevalidate({
     cacheName: 'conference-data',
     plugins: [
-      new workbox.expiration.Plugin({
+      new ExpirationPlugin({
         maxAgeSeconds: 60 * 30, // 30 Minuten
       }),
     ],
   }),
 );
-

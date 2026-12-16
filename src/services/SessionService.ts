@@ -4,7 +4,7 @@ import {
   IDisplaySessionGroup,
   IDisplaySession,
   IConfiguration,
-} from '@/types.ts';
+} from '@/types';
 
 import SessionDataConverter from './SessionDataConverter';
 

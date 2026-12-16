@@ -38,5 +38,10 @@
     "vue-cli-plugin-svg": "^0.1.2",
     "vue-template-compiler": "^2.5.17",
     "webpack-pwa-manifest": "^4.2.0"
+  },
+  "overrides": {
+    "css": "^2.2.4",
+    "ws": "^5.2.9",
+    "ansi-regex": "^3.0.1"
   }
 }

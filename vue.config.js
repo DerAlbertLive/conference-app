@@ -18,10 +18,23 @@ module.exports = {
     workboxPluginMode: 'InjectManifest',
     workboxOptions: {
       // swSrc is required in InjectManifest mode.
-      swSrc: 'src/service-worker.js',
+      swSrc: './src/service-worker.js',
       // ...other Workbox options...
       exclude: [/data\/*/]
     }
+  },
+  chainWebpack: (config) => {
+    config.module
+      .rule('svg')
+      .resourceQuery({ not: [/sprite/] });
+    config.module
+      .rule('svg-sprite')
+      .test(/\.svg$/)
+      .resourceQuery(/sprite/)
+      .type('javascript/auto')
+      .use('svg-sprite-loader')
+      .loader('svg-sprite-loader')
+      .options({ extract: false });
   },
   configureWebpack: {
     plugins: [

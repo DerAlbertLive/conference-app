@@ -8,7 +8,7 @@ import {
   IDisplaySpeaker,
   IConferenceInformation,
   ISpeaker,
-} from '@/types.ts';
+} from '@/types';
 
 export default class SessionDataConverter {
   constructor(private data: IConferenceData) {}
